@@ -34,7 +34,6 @@ for(const slug of views.pages){
   <header><div class="wrap">${v.header}</div></header>
   <main class="wrap">${v.main}</main>
   <footer><div class="wrap">${v.footer}</div></footer>
-  <aside aria-live="polite"></aside>
   <dialog aria-labelledby="panel-title"><div id="panel"></div></dialog>
 </body>
 </html>

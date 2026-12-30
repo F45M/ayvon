@@ -46,7 +46,7 @@ async function audit(browser,base,width,ru){
         titles:all('h1').length,
         upright:all('h1,h2,h3,h1 *,h2 *,h3 *').every(el=>getComputedStyle(el).fontStyle==='normal'),
         badImages:all('img').filter(el=>!el.naturalWidth).length,
-        clipped:all('h1,.line,#categories,header,.tools,.gallery,.info,.buy,.plate').filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.className||el.nodeName),
+        clipped:all('h1,.line,#categories,header .wrap,.tools,.gallery,.info,.buy,.plate').filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.className||el.nodeName),
         links:all('a').map(a=>a.getAttribute('href'))
       }
     })
@@ -62,6 +62,51 @@ async function audit(browser,base,width,ru){
   }
   console.log('Audited',files.length,'pages at',width)
   await p.close()
+}
+async function desktop(browser,base){
+  const p=await browser.newPage({viewport:{width:1366,height:768},colorScheme:'dark'})
+  monitor(p)
+  await p.goto(base+'menu.html')
+  await p.click('.globe')
+  await p.click('[data-lang="1"]')
+  await p.hover('[data-dish="0"]')
+  await p.click('.buy-0 .add')
+  await p.click('.buy-0 [data-step="1"]')
+  await p.click('.buy-2 .add')
+  await p.mouse.move(1,1)
+  await p.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{}))))
+  const shot=name=>p.screenshot({path:path.resolve(root,'../screenshots/desktop-'+name+'.png')})
+  await shot('menu')
+  for(const [width,height] of [[1024,768],[1280,720],[1366,768],[1536,864],[1920,1080],[2560,1440]]){
+    await p.setViewportSize({width,height})
+    assert(await p.evaluate(()=>{
+      const rects=sel=>Array.from(document.querySelectorAll(sel),e=>e.getBoundingClientRect())
+      const buttons=rects('#dishes .buy')
+      const header=rects('header .brand,header nav,.globe,.theme,aside button,header .btn')
+      return buttons.length===4 && buttons.every(r=>Math.abs(r.bottom-buttons[0].bottom)<1)
+        && header.every((r,i)=>r.width && (!i||r.left>=header[i-1].right) && r.right<=innerWidth)
+    }),'Menu alignment at '+width)
+  }
+  await p.setViewportSize({width:1280,height:720})
+  await p.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}))
+  const cart=await p.locator('aside button').boundingBox()
+  assert(cart.y>=0 && cart.y+cart.height<100)
+  await p.click('aside button')
+  await p.click('[data-action=plan]')
+  assert(await p.locator('dialog').evaluate(el=>el.scrollHeight<=el.clientHeight+1))
+  await p.click('#day')
+  await p.locator('dialog').evaluate(el=>el.scrollTop=el.scrollHeight)
+  await p.click('dialog .close',{trial:true})
+  assert(await p.evaluate(()=>document.querySelector('.close').getBoundingClientRect().top>=document.querySelector('dialog').getBoundingClientRect().top))
+  await p.click('.quick-days button:last-child')
+  await p.click('[data-time="20:00"]')
+  await p.mouse.move(1,1)
+  await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
+  await shot('booking')
+  await p.keyboard.press('Escape')
+  await p.locator('aside button:focus').waitFor()
+  await p.close()
+  console.log('Desktop menu, header, calendar and booking passed')
 }
 async function motion(browser,base){
   const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,colorScheme:'dark'})
@@ -107,6 +152,8 @@ async function motion(browser,base){
   await p.waitForSelector('.plate')
   await p.waitForSelector('aside button')
   await p.waitForTimeout(800)
+  const cart=await sel('aside button').boundingBox()
+  assert(Math.abs(cart.y+cart.height-844)<1)
   await p.tap('.hamburger')
   await p.waitForSelector('dialog[open]')
   assert.deepEqual(await sel('dialog nav a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
@@ -122,8 +169,8 @@ async function motion(browser,base){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   const base='http://127.0.0.1:'+server.address().port+'/'
   try{
-    await motion(browser,base)
-    await Promise.all([[320,true],[390,false],[768,true],[1440,false]].map(([width,ru])=>audit(browser,base,width,ru)))
+    await Promise.all([motion(browser,base),desktop(browser,base)])
+    await Promise.all([[320,true],[390,false],[768,true],[1280,true],[1440,false],[1920,true]].map(([width,ru])=>audit(browser,base,width,ru)))
     assert.deepEqual(issues,[])
   }finally{console.log(issues);await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -60,7 +60,7 @@ function page(){
 }
 function bar(){
   const n=count(state.cart)
-  $('aside').innerHTML=n?`<button data-action="cart">${icon('dish')} ${table()} (${n})<span>${money(sum(state.cart))}</span>${icon('next')}</button>`:''
+  $('aside').innerHTML=n?`<button data-action="cart" aria-haspopup="dialog">${icon('dish')}<span class="cart-label">${table()} (${n})</span><span class="cart-total">${money(sum(state.cart))}</span>${icon('next')}</button>`:''
   document.body.classList.toggle('has-cart',!!n)
 }
 function totals(cart,guests){
@@ -313,7 +313,7 @@ function adjust(id,step){
   const selector=scope+`[data-id="${id}"][data-step="${step}"]`
   if($(selector)&&!$(selector).disabled) focusAgain(selector)
   else focusAgain(scope+'[data-id="'+id+'"]:enabled')
-  if(!panel && $('aside button')){
+  if(!panel && $('aside button') && matchMedia('(max-width:700px)').matches){
     const row=$('.buy-'+id)
     if(!row) return
     const overlap=row.getBoundingClientRect().bottom-$('aside button').getBoundingClientRect().top

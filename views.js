@@ -43,6 +43,7 @@ function createViews({dishes,branches,categories,sections},state){
   }
   const header=slug=>`${logo}<nav>${nav(slug)}</nav><div class="tools">
     ${langTools()}<button data-action="theme" class="theme" aria-label="${t('Tungi rejim','Тёмная тема')}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
+    <aside aria-live="polite" aria-atomic="true"></aside>
     <button data-action="book" class="btn outline">${icon('calendar')}${bookingLabel()}</button>
     <button data-action="nav" class="hamburger" aria-label="${t('Navigatsiya','Навигация')}" aria-haspopup="dialog">${icon('menu')}</button></div>`
   const footer=slug=>`<div class="footer-main">
