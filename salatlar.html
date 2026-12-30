@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uz-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f4e9">
+  <meta name="description" content="AYVON oilaviy restorani. Toshkentdagi taomlar, narxlar va joy band qilish.">
+  <title>Salatlar — AYVON</title>
+  <link rel="icon" href="assets/mark.svg">
+  <style media="(prefers-reduced-motion:no-preference)">@view-transition{navigation:auto}</style>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="menu.js"></script>
+  <script defer src="views.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="salatlar">
+  <header><div class="wrap"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg">AYVON</a><nav><a href="menu.html" aria-current="page">Menyu</a><a href="branches.html" >Filiallar</a><a href="story.html" >Biz haqimizda</a></nav><div class="tools">
+    <div class="langs">
+    <button class="globe" aria-haspopup="menu" aria-expanded="false" aria-controls="languages"
+      aria-label="Tilni tanlash, O‘zbekcha"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C6 7 6 17 12 22 18 17 18 7 12 2Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+    <div id="languages" role="menu" aria-label="Til" hidden>
+      <button role="menuitemradio" tabindex="-1" data-lang="0" aria-checked="true" lang="uz-Latn">O‘zbekcha<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg></button>
+      <button role="menuitemradio" tabindex="-1" data-lang="1" aria-checked="false" lang="ru">Русский<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg></button>
+    </div></div><button data-action="theme" class="theme" aria-label="Tungi rejim" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.4A9.1 9.1 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M20 4l-2.4 2.4M6.4 17.6 4 20"/></svg></button>
+    <button data-action="book" class="btn outline"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2"/></svg>Joy band qilish</button>
+    <button data-action="nav" class="hamburger" aria-label="Navigatsiya" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button></div></div></header>
+  <main class="wrap"><section id="menu" class="inner">
+      <div class="menu-head"><h1>Menyu</h1><nav id="categories" aria-label="Bo‘limlar">
+      <a href="menu.html" data-category="0" ><span>Asosiy taomlar</span><span>Asosiy</span></a><a href="salatlar.html" data-category="1" aria-current="page"><span>Salatlar</span><span>Salatlar</span></a><a href="non-va-shirinliklar.html" data-category="2" ><span>Non va shirinliklar</span><span>Non va shirinliklar</span></a><a href="ichimliklar.html" data-category="3" ><span>Ichimliklar</span><span>Ichimliklar</span></a></nav></div>
+      <div id="dishes"><article style="--i:0">
+    <div class="crop" style="view-transition-name:plate-4"><picture><img src="assets/4.webp" alt=""></picture></div>
+    <div class="info"><div class="line"><h3><a data-dish="4" href="achchiq-chuchuk.html">Achchiq-chuchuk</a></h3><small>180 g</small></div>
+    <p>Pomidor, piyoz, achchiq qalampir va rayhon</p><div class="line buy"><b>18 000 so‘m</b><div class="buy-4"><button class="add" data-step="1" data-id="4" aria-label="Qo‘shish · Achchiq-chuchuk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>Qo‘shish</button></div></div></div></article><article style="--i:1">
+    <div class="crop" style="view-transition-name:plate-5"><picture><source media="(max-width:700px)" srcset="assets/5-sm.webp"><img src="assets/5.webp" alt=""></picture></div>
+    <div class="info"><div class="line"><h3><a data-dish="5" href="suzma.html">Suzma</a></h3><small>150 g</small></div>
+    <p>Suzilgan qatiq, shivit va dengiz tuzi</p><div class="line buy"><b>16 000 so‘m</b><div class="buy-5"><button class="add" data-step="1" data-id="5" aria-label="Qo‘shish · Suzma"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>Qo‘shish</button></div></div></div></article><article style="--i:2">
+    <div class="crop" style="view-transition-name:plate-6"><picture><source media="(max-width:700px)" srcset="assets/6-sm.webp"><img src="assets/6.webp" alt=""></picture></div>
+    <div class="info"><div class="line"><h3><a data-dish="6" href="bahor.html">Bahor</a></h3><small>200 g</small></div>
+    <p>Bodring, rediska, tuxum va salat barglari</p><div class="line buy"><b>24 000 so‘m</b><div class="buy-6"><button class="add" data-step="1" data-id="6" aria-label="Qo‘shish · Bahor"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>Qo‘shish</button></div></div></div></article></div></section></main>
+  <footer><div class="wrap"><div class="footer-main">
+    <div class="footer-brand"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg">AYVON</a><p>Toshkentdagi o‘zbek oshxonasi</p></div>
+    <nav aria-label="Restoran"><strong>Restoran</strong><a href="menu.html" aria-current="page">Menyu</a><a href="branches.html" >Filiallar</a><a href="story.html" >Biz haqimizda</a></nav>
+    <div class="hours"><strong>Ish vaqti</strong>
+      <div><span>Ko‘kcha</span><span>11:00 – 23:00</span><small>Shayxontohur tumani</small></div><div><span>Yunusobod</span><span>10:00 – 23:00</span><small>Yunusobod tumani</small></div>
+    </div>
+    <button class="btn outline" data-action="book"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2"/></svg>Joy band qilish</button>
+    <button class="to-top" data-action="top" aria-label="Yuqoriga"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></button>
+  </div>
+  <div class="footnote"><span>© 2026 AYVON</span><a class="" href="sitemap.html">Sayt xaritasi</a></div></div></footer>
+  <aside aria-live="polite"></aside>
+  <dialog aria-labelledby="panel-title"><div id="panel"></div></dialog>
+</body>
+</html>
