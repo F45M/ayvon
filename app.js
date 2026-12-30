@@ -1,7 +1,7 @@
 'use strict'
 const $ = selector => document.querySelector(selector)
 const dialog = $('dialog')
-const storageKey = 'ayvon.demo.v1'
+const storageKey = 'ayvon.booking.v1'
 const tz = 'Asia/Tashkent'
 const calendar = new Intl.DateTimeFormat('en-US', {timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'})
 function dateKey(date){
@@ -77,7 +77,7 @@ function cartView(){
     <button data-action="plan" class="btn wide">${state.booking?t('Bandni o‘zgartirish','Изменить бронь'):book()}${icon('next')}</button>`
 }
 
-const demo = () => t('Bu demo. Ma’lumotlar restoranga yuborilmaydi.','Это демо. Данные никуда не отправляются.')
+const bookingNote = () => t('Ma’lumotlar faqat shu brauzerda saqlanadi. Ular restoranga yuborilmaydi.','Бронь сохраняется только в браузере. Ресторан её не получает.')
 const notices = {
   time:['Bo‘sh vaqtni tanlang.','Выберите свободное время.'],
   name:['Ismingizni kiriting.','Введите имя.'],
@@ -194,17 +194,17 @@ function formView(){
     <div class="fields"><label>${t('Ism','Имя')}<input id="name" maxlength="70" required aria-invalid="${!!errors.name}">${fieldError('name')}</label>
     <label>${t('Telefon','Телефон')}<input id="phone" type="tel" placeholder="+998 90 000 00 00" maxlength="24" required aria-invalid="${!!errors.phone}">${fieldError('phone')}</label></div>
     ${count(state.cart)?`<label class="attach"><input type="checkbox" id="attach" ${d.attach?'checked':''}><span>${t('Taomlar ro‘yxatini ilova qilish','Приложить список блюд')} · ${money(sum(state.cart))}<small>${t('Faqat reja uchun. Oshxonaga buyurtma berilmaydi.','Для планирования ужина. Заказ на кухню не передаётся.')}</small></span></label>`:''}
-    <p class="note">${demo()}</p><button type="submit" class="btn wide">${t('Tasdiqlash','Подтвердить бронь')}</button>
+    <p class="note">${bookingNote()}</p><button type="submit" class="btn wide">${t('Tasdiqlash','Подтвердить бронь')}</button>
     ${state.booking?`<button type="button" data-action="receipt" class="link back">${t('Ortga','Вернуться к брони')}</button>`:''}
   </form>`
 }
 function receipt(){
   const b=state.booking
-  return `<div class="receipt"><p class="ref">${t('Demo-band','Демо-бронь')} № ${b.number}</p>
+  return `<div class="receipt"><p class="ref">${t('Band qilish','Бронь')} № ${b.number}</p>
     <h3>${branches[b.branch].name}</h3>
     <p>${dateText(b.date)} · <b>${b.time}</b> (${t('Toshkent','Ташкент')})</p><p>${t('Mehmonlar','Гостей')} · ${b.guests}</p>
     ${count(b.cart)?`<div class="list">${Object.entries(b.cart).map(([id,n])=>`<div class="line"><span>${local(dishes[id].name)} × ${n}</span>${money(dishes[id].price*n)}</div>`).join('')}</div>${totals(b.cart,b.guests)}`:''}
-    <p class="note">${demo()}</p>
+    <p class="note">${bookingNote()}</p>
     <div class="actions"><button class="btn" data-action="edit">${t('O‘zgartirish','Изменить')}</button>
     <button class="link" data-action="cancel">${t('Bekor qilish','Отменить бронь')}</button></div></div>`
 }

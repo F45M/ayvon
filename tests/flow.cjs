@@ -20,7 +20,7 @@ async function check(browser,width,height){
     await p.screenshot({path:path.join(root,'screenshots',name+'.png')})
   }
   const fits=async()=>assert(await p.evaluate(()=>[document.documentElement,document.querySelector('dialog[open]')].filter(Boolean).every(e=>e.scrollWidth<=e.clientWidth+1)))
-  const data=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ayvon.demo.v1')))
+  const data=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('ayvon.booking.v1')))
   const tomorrow=async()=>{
     await click('#day')
     await fits()
