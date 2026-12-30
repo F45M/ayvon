@@ -1,10 +1,10 @@
 # Ayvon · Семейный ресторан
 
-[**Открыть демо ↗**](https://f45m.github.io/ayvon/)　 /　 [Меню](https://f45m.github.io/ayvon/menu.html)　 /　 UZ · RU
+[**Открыть для просмотра ↗**](https://raw.githack.com/F45M/ayvon/main/index.html)　 /　 [Меню](https://raw.githack.com/F45M/ayvon/main/menu.html)　 /　 UZ · RU
 
 Соберите дастархан из блюд узбекской кухни. Сайт рассчитает сумму на гостя и предложит выбрать филиал, дату и время для брони.
 
-[![Семейный ресторан — Ayvon](preview.webp)](https://f45m.github.io/ayvon/)
+[![Семейный ресторан — Ayvon](preview.webp)](https://raw.githack.com/F45M/ayvon/main/index.html)
 
 Демо не отправляет бронь в ресторан. Для проверки есть кнопка с тестовыми данными.
 
