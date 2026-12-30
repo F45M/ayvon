@@ -1,10 +1,10 @@
 # Ayvon · Семейный ресторан
 
-[**Открыть для просмотра ↗**](https://raw.githack.com/F45M/ayvon/2e168c9e402471f1101b115cdc77e3fa3765fa20/index.html)　 /　 [Меню](https://raw.githack.com/F45M/ayvon/2e168c9e402471f1101b115cdc77e3fa3765fa20/menu.html)　 /　 UZ · RU
+[**Открыть для просмотра ↗**](https://raw.githack.com/F45M/ayvon/ce8bfd450db637192ef55b922745c65528f55401/index.html)　 /　 [Меню](https://raw.githack.com/F45M/ayvon/ce8bfd450db637192ef55b922745c65528f55401/menu.html)　 /　 UZ · RU
 
 Соберите дастархан из блюд узбекской кухни. Сайт рассчитает сумму на гостя и предложит выбрать филиал, дату и время для брони.
 
-[![Семейный ресторан — Ayvon](preview.webp)](https://raw.githack.com/F45M/ayvon/2e168c9e402471f1101b115cdc77e3fa3765fa20/index.html)
+[![Семейный ресторан — Ayvon](preview.webp)](https://raw.githack.com/F45M/ayvon/ce8bfd450db637192ef55b922745c65528f55401/index.html)
 
 Бронь сохраняется только в браузере. Ресторан её не получает. Форму можно заполнить тестовыми данными.
 
